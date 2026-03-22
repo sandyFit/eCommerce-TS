@@ -1,4 +1,14 @@
-import { Product, User, CartItem, UserRole, Stock, Order, OrderStatus, Category } from "./models";
+import {
+    Product,
+    User,
+    CartItem,
+    UserRole,
+    Stock,
+    Order,
+    OrderStatus,
+    Category,
+    ApiError
+} from "./models";
 
 // 🟢 Get active users
 export function getActiveUsers(users: User[]): User[] {
@@ -209,4 +219,33 @@ export function updateStockAfterCheckout(
 
         return stockItem;
     });
+}
+
+export class ApiException extends Error {
+    code: number;
+
+    constructor(message: string, code: number) {
+        super(message);
+        this.code = code;
+        this.name = "ApiException";
+    }
+}
+
+export async function withErrorHandling<T>(
+    fn: () => Promise<T>,
+    fallbackError?: ApiError
+): Promise<T> {
+    try {
+        return await fn();
+    } catch (e: unknown) {
+        const errorMessage =
+            e instanceof Error ? e.message : fallbackError?.message || "Unexpected error";
+
+        const errorCode =
+            (e as any)?.code || fallbackError?.code || 500;
+
+        console.error(`[Error ${errorCode}]: ${errorMessage}`, e);
+
+        throw new ApiException(errorMessage, errorCode);
+    }
 }

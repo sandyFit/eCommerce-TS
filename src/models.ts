@@ -18,6 +18,14 @@ export enum OrderStatus {
 
 // TYPES
 export type Status = "active" | "inactive";
+export type ApiError = {
+    message: string;
+    code: number;
+}
+export type Result<T> =
+    | { success: true; data: T }
+    | { success: false; error: string };
+    
 
 // INTERFACES
 export interface Product {

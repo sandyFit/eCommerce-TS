@@ -1,24 +1,23 @@
-import { products, users } from "./data";
 import { CartItem } from "./models";
-import {
-    getActiveUsers,
-    isAdmin,
-    addToCart,
-    calculateTotal
-} from "./services";
+import { fetchUsers } from "./api/userApi";
+import { fetchProducts } from "./api/productApi";
+import { createOrder } from "./api/orderApi";
 
-console.log("Active users:");
-console.log(getActiveUsers(users));
+async function runApp() {
+    const users = await fetchUsers();
+    console.log("Users:", users);
 
-// simulate cart
-let cart: CartItem[] = [];
+    const products = await fetchProducts();
+    console.log("Products:", products);
 
-cart = addToCart(cart, products[0], 1);
-cart = addToCart(cart, products[2], 3);
+    let cart: CartItem[] = [];
 
-console.log("Cart total:");
-console.log(calculateTotal(cart));
+    cart.push({ product: products[0], quantity: 1 });
+    cart.push({ product: products[1], quantity: 2 });
 
-// check admin
-console.log("Is user admin?");
-console.log(isAdmin(users[1]));
+    const order = await createOrder(cart);
+
+    console.log("Order created:", order);
+}
+
+runApp();
