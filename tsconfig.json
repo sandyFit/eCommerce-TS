@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "outDir": "build",
+        "target": "esnext",
+        "module": "commonjs",
+        "lib": [
+            "esnext"
+        ],
+        "types": [
+            "node"
+        ],
+        "strict": true
+    },
+    "include": [
+        "src/**/*"
+    ]
+}
